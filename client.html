@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socket Client</title>
+</head>
+<body>
+    <div id="diva" style="text-align: center ;font-weight: bolder; ;border: 5px; border-radius: 10px; background-color: black; color: red;"></div>
+    <script>
+        const ws=new WebSocket("ws://localhost:9898");
+        ws.onopen=function(){
+            console.log("Socket client connected!");
+            ws.send("Hi this is browser client!");
+        }
+        ws.onmessage=function(e){
+           document.getElementById("diva").innerHTML=(e.data);
+        }
+    </script>
+</body>
+</html>
